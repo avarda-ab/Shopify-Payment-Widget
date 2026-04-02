@@ -1,0 +1,10 @@
+{
+    "part_payments": {
+        "background_color": "Taustaväri",
+        "color": "Väri",
+        "year_interest_rate": "Vuosikorko",
+        "year_interest_rate_description": "Syötä arvo sadasosina (1,5 % = 150)",
+        "statement_fee": "Laskutusmaksu",
+        "statement_fee_description": "Syötä arvo sadasosina (1 € = 100)"
+    }
+}

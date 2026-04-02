@@ -1,0 +1,30 @@
+{% assign active_price = product.selected_or_first_available_variant.price | money_without_currency | replace: ',', '.' %}
+{% assign language = localization.language.iso_code %}
+
+{% if active_price %}
+    {% comment %}
+    Renders the widget using
+    * active_price:
+        In cents! Shopify uses cents for amounts.
+        From the currently selected variant. Note, that this value won't update upon variant changes in UI/JS, but
+        requires a page refresh
+    * language:
+        Currently active language
+    {% endcomment %}
+    {%
+            render 'widget',
+            active_price: active_price,
+            language: language
+    %}
+{% endif %}
+
+{% schema %}
+{
+    "name": "Part Payments Widget",
+    "target": "section",
+    "enabled_on": {
+        "templates": ["product"]
+    },
+    "settings": [ ]
+}
+{% endschema %}

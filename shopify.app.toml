@@ -1,0 +1,33 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "28cb0b901ba5655b4d17b7422d28a3a7"
+name = "Avarda Widget"
+application_url = "https://avarda-production-c3d2c.web.app/app/widget"
+embedded = false
+
+[webhooks]
+api_version = "2025-07"
+
+[access_scopes]
+scopes = ""
+optional_scopes = [ ]
+use_legacy_install_flow = false
+
+[auth]
+redirect_urls = ["https://avarda-production-c3d2c.web.app/install/widget"]
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/redact"]
+uri = "https://europe-west3-avarda-production-c3d2c.cloudfunctions.net/gdprCustomerRedact/widget"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["customers/data_request"]
+uri = "https://europe-west3-avarda-production-c3d2c.cloudfunctions.net/gdprCustomerRequest/widget"
+
+[[webhooks.subscriptions]]
+compliance_topics = ["shop/redact"]
+uri = "https://europe-west3-avarda-production-c3d2c.cloudfunctions.net/gdprShopRedact/widget"
+
+[[webhooks.subscriptions]]
+topics = ["app/uninstalled"]
+uri = "https://europe-west3-avarda-production-c3d2c.cloudfunctions.net/appUninstalled/widget"

@@ -1,0 +1,14 @@
+<avarda-payment-widget
+    price="{{ active_price }}"
+    lang="{{ language }}"
+    payment-method="loan"
+    account-class="1160">
+</avarda-payment-widget>
+
+<script defer>
+    // pass data to init.js
+    window.avardaWidgetConfig = {
+        shop: {{ shop.permanent_domain | json }}
+    };
+</script>
+<script src="{{ 'init.js' | asset_url }}" defer></script>

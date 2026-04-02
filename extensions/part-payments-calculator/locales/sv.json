@@ -1,0 +1,7 @@
+{
+  "part_payments": {
+      "payment_in_parts": "Betala i delar, från {{ amount }} / mån",
+      "payment_single": "30 dagars betalningstid",
+      "terms": "Villkor"
+  }
+}

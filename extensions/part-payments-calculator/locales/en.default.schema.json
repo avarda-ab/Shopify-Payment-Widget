@@ -1,0 +1,10 @@
+{
+    "part_payments": {
+        "background_color": "Background color",
+        "color": "Color",
+        "year_interest_rate": "Interest rate (year)",
+        "year_interest_rate_description": "Enter value in hundredths (1,5 % = 150)",
+        "statement_fee": "Statement fee",
+        "statement_fee_description": "Enter value in hundredths (1 € = 100)"
+    }
+}

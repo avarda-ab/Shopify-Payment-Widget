@@ -5,6 +5,13 @@ name = "Avarda Widget"
 application_url = "https://avarda-production-c3d2c.web.app/app/widget"
 embedded = false
 
+[network_access]
+allowed_sources = [
+  "https://europe-west3-avarda-production-c3d2c.cloudfunctions.net",
+  "https://payment-widget.stage.avarda.com",
+  "https://payment-widget.avarda.com",
+]
+
 [webhooks]
 api_version = "2025-07"
 

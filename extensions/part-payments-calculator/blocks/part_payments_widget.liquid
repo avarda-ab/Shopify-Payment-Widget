@@ -1,21 +1,30 @@
-{% assign active_price = product.selected_or_first_available_variant.price | money_without_currency | replace: ',', '.' %}
-{% assign language = localization.language.iso_code %}
+{% assign variant = product.selected_or_first_available_variant %}
+{% if variant and variant.price != blank %}
+    {% assign price_cents = variant.price %}
+    {% assign price_units = price_cents | divided_by: 100 | floor %}
+    {% assign price_subunits = price_cents | modulo: 100 | prepend: '0' | slice: -2, 2 %}
+    {% assign active_price = price_units | append: '.' | append: price_subunits %}
+    {% assign language = localization.language.iso_code %}
 
-{% if active_price %}
-    {% comment %}
-    Renders the widget using
-    * active_price:
-        In cents! Shopify uses cents for amounts.
-        From the currently selected variant. Note, that this value won't update upon variant changes in UI/JS, but
-        requires a page refresh
-    * language:
-        Currently active language
-    {% endcomment %}
-    {%
-            render 'widget',
-            active_price: active_price,
-            language: language
-    %}
+    {% if active_price %}
+        {% comment %}
+        Renders the widget using
+        * active_price:
+            Plain decimal number with a point and two decimals, e.g. "1460.00", built from the variant price
+            in minor units (Shopify amounts are integers, 146000 = 1460.00). Independent of the shop's money format,
+            so thousands separators never reach the widget.
+            From the currently selected variant. Note, that this value won't update upon variant changes in UI/JS, but
+            requires a page refresh.
+            If there is no variant, or the variant has no price, the block is omitted so the widget is not given 0.00.
+        * language:
+            Currently active language
+        {% endcomment %}
+        {%
+                render 'widget',
+                active_price: active_price,
+                language: language
+        %}
+    {% endif %}
 {% endif %}
 
 {% schema %}
